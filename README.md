@@ -35,6 +35,14 @@ Ledtrådar om var du kan börja titta:
 
 ## 🟡 Del 2: Lås beteendet
 
+I `PizzeriaNapoli.Tests/OrderHanterareTests.cs` finns redan tio tester som visar att ordern fungerar när allt går bra. Läs dem först:
+
+- Vad testar de, och vad testar de **inte**?
+- Kan du lita på dem? När kan de fallera utan att koden har ändrats?
+- Kör `dotnet test` en fredag efter 17:00. Vad händer?
+
+Sedan fyller du på:
+
 Skriv **karakteriseringstester** i `PizzeriaNapoli.Tests/` för `SkapaOrder`. Du behöver inte veta vad som är rätt, bara vad koden gör i dag.
 
 - Täck olika pizzor, storlekar, tillägg, rabattkoder, kundtyper och leveranszoner.
