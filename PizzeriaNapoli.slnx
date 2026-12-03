@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PizzeriaNapoli.Tests/PizzeriaNapoli.Tests.csproj" />
+  <Project Path="PizzeriaNapoli/PizzeriaNapoli.csproj" />
+</Solution>
