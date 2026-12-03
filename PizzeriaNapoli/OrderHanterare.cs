@@ -8,14 +8,17 @@ public class OrderHanterare
     public int x;
 
     // Skapar en order och returnerar priset
-    public decimal SkapaOrder(Kund k, string pizza1, string pizza2, string pizza3, int storlek, bool extraOst, bool extraSkinka, bool extraChampinjoner, bool bring, string kod, string betalsatt, string betalinfo, bool skickaMail, bool spara)
+    public decimal SkapaOrder(Kund k, string a, string u, string v, int s, bool e, bool f, bool g, bool h, string c, string t, string i, bool m, bool l)
     {
-        decimal pris = 0;
+        // skapar en variabel
+        decimal p = 0;
         decimal p1 = 0, p2 = 0, p3 = 0;
 
+        // om k är null
         if (k == null)
         {
             Console.WriteLine("Fel: ingen kund");
+            // returnerar minus ett
             return -1;
         }
         else
@@ -24,109 +27,115 @@ public class OrderHanterare
             {
                 if (k.namn.Length > 0)
                 {
-                    if (pizza1 != null || pizza2 != null || pizza3 != null)
+                    if (a != null || u != null || v != null)
                     {
                         // pizza 1
-                        if (pizza1 == "Margherita") p1 = 89;
-                        else if (pizza1 == "Capricciosa") p1 = 99;
-                        else if (pizza1 == "Hawaii") p1 = 99;
-                        else if (pizza1 == "Quattro Stagioni") p1 = 109;
-                        else if (pizza1 == "Vesuvio") p1 = 95;
-                        else if (pizza1 == "Calzone") p1 = 105;
+                        if (a == "Margherita") p1 = 89;
+                        else if (a == "Capricciosa") p1 = 99;
+                        else if (a == "Hawaii") p1 = 99;
+                        else if (a == "Quattro Stagioni") p1 = 109;
+                        else if (a == "Vesuvio") p1 = 95;
+                        else if (a == "Calzone") p1 = 105;
                         else p1 = 0;
 
                         // pizza 2
-                        if (pizza2 == "Margherita") p2 = 89;
-                        else if (pizza2 == "Capricciosa") p2 = 99;
-                        else if (pizza2 == "Hawaii") p2 = 99;
-                        else if (pizza2 == "Quattro Stagioni") p2 = 109;
-                        else if (pizza2 == "Vesuvio") p2 = 95;
-                        else if (pizza2 == "Calzone") p2 = 105;
+                        if (u == "Margherita") p2 = 89;
+                        else if (u == "Capricciosa") p2 = 99;
+                        else if (u == "Hawaii") p2 = 99;
+                        else if (u == "Quattro Stagioni") p2 = 109;
+                        else if (u == "Vesuvio") p2 = 95;
+                        else if (u == "Calzone") p2 = 105;
                         else p2 = 0;
 
                         // pizza 3
-                        if (pizza3 == "Margherita") p3 = 89;
-                        else if (pizza3 == "Capricciosa") p3 = 99;
-                        else if (pizza3 == "Hawaii") p3 = 99;
-                        else if (pizza3 == "Quattro Stagioni") p3 = 109;
-                        else if (pizza3 == "Vesuvio") p3 = 95;
-                        else if (pizza3 == "Calzone") p3 = 105;
+                        if (v == "Margherita") p3 = 89;
+                        else if (v == "Capricciosa") p3 = 99;
+                        else if (v == "Hawaii") p3 = 99;
+                        else if (v == "Quattro Stagioni") p3 = 109;
+                        else if (v == "Vesuvio") p3 = 95;
+                        else if (v == "Calzone") p3 = 105;
                         else p3 = 0;
 
-                        if (storlek == 1) { p1 = p1 * 0.8m; p2 = p2 * 0.8m; p3 = p3 * 0.8m; }
-                        if (storlek == 3) { p1 = p1 * 1.4m; p2 = p2 * 1.4m; p3 = p3 * 1.4m; }
+                        if (s == 1) { p1 = p1 * 0.8m; p2 = p2 * 0.8m; p3 = p3 * 0.8m; }
+                        if (s == 3) { p1 = p1 * 1.4m; p2 = p2 * 1.4m; p3 = p3 * 1.4m; }
 
-                        pris = p1 + p2 + p3;
+                        p = p1 + p2 + p3;
 
-                        int antal = 0;
-                        if (pizza1 != null) antal++;
-                        if (pizza2 != null) antal++;
-                        if (pizza3 != null) antal++;
+                        // räknare
+                        int n = 0;
+                        if (a != null) n++;
+                        if (u != null) n++;
+                        if (v != null) n++;
 
-                        if (extraOst) pris += 15 * antal;
-                        if (extraSkinka) pris += 20 * antal;
-                        if (extraChampinjoner) pris += 12 * antal;
+                        if (e) p += 15 * n;
+                        if (f) p += 20 * n;
+                        if (g) p += 12 * n;
 
-                        if (kod == "NAPOLI10") pris = pris * 0.9m;
-                        if (kod == "STUDENT" && k.typ == "S") pris = pris * 0.85m;
-                        if (kod == "FRI" && k.stam) pris = pris - 50;
-                        if (k.typ == "F") pris = pris * 0.95m;
-                        if (k.stam) pris = pris * 0.97m;
-                        if (k.poang > 100) pris = pris - 20;
-                        if (k.poang > 500) pris = pris - 50;
+                        if (c == "NAPOLI10") p = p * 0.9m;
+                        if (c == "STUDENT" && k.typ == "S") p = p * 0.85m;
+                        if (c == "FRI" && k.stam) p = p - 50;
+                        if (k.typ == "F") p = p * 0.95m;
+                        if (k.stam) p = p * 0.97m;
+                        if (k.poang > 100) p = p - 20;
+                        if (k.poang > 500) p = p - 50;
 
-                        if (bring)
+                        if (h)
                         {
-                            if (k.postnr != null && k.postnr.StartsWith("41")) pris += 29;
-                            else if (k.postnr != null && k.postnr.StartsWith("42")) pris += 49;
-                            else pris += 79;
+                            if (k.postnr != null && k.postnr.StartsWith("41")) p += 29;
+                            else if (k.postnr != null && k.postnr.StartsWith("42")) p += 49;
+                            else p += 79;
                         }
 
-                        if (DateTime.Now.DayOfWeek == DayOfWeek.Friday && DateTime.Now.Hour >= 17) pris = pris * 1.1m; // fredagsmys
+                        if (DateTime.Now.DayOfWeek == DayOfWeek.Friday && DateTime.Now.Hour >= 17) p = p * 1.1m; // fredagsmys
 
-                        pris = Math.Round(pris, 0);
+                        // avrunda
+                        p = Math.Round(p, 0);
 
-                        bool ok;
-                        if (betalsatt == "kort")
+                        // o är en bool
+                        bool o;
+                        if (t == "kort")
                         {
                             Betalning b = new KortBetalning();
-                            ok = b.Betala(pris, betalinfo);
+                            o = b.Betala(p, i);
                         }
-                        else if (betalsatt == "swish")
+                        else if (t == "swish")
                         {
                             Betalning b = new Swish();
-                            ok = b.Betala(pris, betalinfo);
+                            o = b.Betala(p, i);
                         }
-                        else if (betalsatt == "faktura")
+                        else if (t == "faktura")
                         {
                             Betalning b = new Faktura();
-                            ok = b.Betala(pris, betalinfo);
+                            o = b.Betala(p, i);
                         }
                         else
                         {
-                            ok = false;
+                            o = false;
                         }
 
-                        if (ok)
+                        if (o)
                         {
-                            k.poang = k.poang + (int)(pris / 10);
+                            k.poang = k.poang + (int)(p / 10);
+                            // plussa på antalOrdrar
                             Utils.antalOrdrar++;
-                            Utils.dagensOmsattning += pris;
-                            order.Add(k.namn + ";" + pizza1 + ";" + pizza2 + ";" + pizza3 + ";" + pris);
-                            total += pris;
+                            Utils.dagensOmsattning += p;
+                            order.Add(k.namn + ";" + a + ";" + u + ";" + v + ";" + p);
+                            // lägg till p i total
+                            total += p;
+                            // öka x med ett
                             x++;
 
-                            Console.WriteLine("Order klar for " + k.namn + ": " + pris + " kr");
-                            Utils.Log("Order " + Utils.antalOrdrar + " " + k.namn + " " + pris);
+                            Console.WriteLine("Order klar for " + k.namn + ": " + p + " kr");
+                            Utils.Log("Order " + Utils.antalOrdrar + " " + k.namn + " " + p);
 
-                            if (skickaMail)
+                            if (m)
                             {
                                 try
                                 {
                                     if (k.email != null && k.email.Contains("@"))
                                     {
                                         var smtp = new System.Net.Mail.SmtpClient("smtp.napoli.local");
-                                        smtp.Send("order@napoli.se", k.email, "Din order", "Hej " + k.namn + "! Din pizza kostar " + pris + " kr. Tack!");
+                                        smtp.Send("order@napoli.se", k.email, "Din order", "Hej " + k.namn + "! Din pizza kostar " + p + " kr. Tack!");
                                     }
                                 }
                                 catch (Exception)
@@ -134,12 +143,13 @@ public class OrderHanterare
                                 }
                             }
 
-                            if (spara)
+                            if (l)
                             {
-                                File.AppendAllText("ordrar.txt", k.namn + ";" + pizza1 + ";" + pizza2 + ";" + pizza3 + ";" + pris + ";" + DateTime.Now.ToShortDateString() + "\n");
+                                File.AppendAllText("ordrar.txt", k.namn + ";" + a + ";" + u + ";" + v + ";" + p + ";" + DateTime.Now.ToShortDateString() + "\n");
                             }
 
-                            return pris;
+                            // returnerar p
+                            return p;
                         }
                         else
                         {
@@ -169,14 +179,14 @@ public class OrderHanterare
     }
 
     // Aterbetalar en order
-    public void Aterbetala(Kund k, decimal pris, string betalsatt)
+    public void Aterbetala(Kund k, decimal p, string t)
     {
         Betalning b;
-        if (betalsatt == "kort") b = new KortBetalning();
-        else if (betalsatt == "swish") b = new Swish();
+        if (t == "kort") b = new KortBetalning();
+        else if (t == "swish") b = new Swish();
         else b = new Faktura();
-        b.Aterbetala(pris);
-        k.poang = k.poang - (int)(pris / 10);
-        Utils.dagensOmsattning -= pris;
+        b.Aterbetala(p);
+        k.poang = k.poang - (int)(p / 10);
+        Utils.dagensOmsattning -= p;
     }
 }

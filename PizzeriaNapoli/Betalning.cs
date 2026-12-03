@@ -2,37 +2,37 @@ namespace PizzeriaNapoli;
 
 public class Betalning
 {
-    public virtual bool Betala(decimal belopp, string info)
+    public virtual bool Betala(decimal b, string i)
     {
-        Console.WriteLine("Betalar " + belopp);
+        Console.WriteLine("Betalar " + b);
         return true;
     }
 
-    public virtual void Aterbetala(decimal belopp)
+    public virtual void Aterbetala(decimal b)
     {
-        Console.WriteLine("Aterbetalar " + belopp);
+        Console.WriteLine("Aterbetalar " + b);
     }
 }
 
 public class KortBetalning : Betalning
 {
-    public override bool Betala(decimal belopp, string info)
+    public override bool Betala(decimal b, string i)
     {
-        if (info.Length != 16) return false;
-        Console.WriteLine("Kortbetalning " + belopp + " kr, kort " + info.Substring(0, 4) + "********" + info.Substring(12));
+        if (i.Length != 16) return false;
+        Console.WriteLine("Kortbetalning " + b + " kr, kort " + i.Substring(0, 4) + "********" + i.Substring(12));
         return true;
     }
 }
 
 public class Faktura : Betalning
 {
-    public override bool Betala(decimal belopp, string info)
+    public override bool Betala(decimal b, string i)
     {
         // TODO: koppla mot ekonomisystemet
         return true;
     }
 
-    public override void Aterbetala(decimal belopp)
+    public override void Aterbetala(decimal b)
     {
         throw new NotImplementedException("Fakturor kan inte aterbetalas");
     }
@@ -40,12 +40,12 @@ public class Faktura : Betalning
 
 public class Swish : Betalning
 {
-    public override bool Betala(decimal belopp, string info)
+    public override bool Betala(decimal b, string i)
     {
-        if (info == null || info == "") return false;
-        if (info.StartsWith("07") && info.Length == 10)
+        if (i == null || i == "") return false;
+        if (i.StartsWith("07") && i.Length == 10)
         {
-            Console.WriteLine("Swish " + belopp + " kr till " + info);
+            Console.WriteLine("Swish " + b + " kr till " + i);
             return true;
         }
         else
